@@ -114,6 +114,7 @@ The module has its own version. Each release installs one version of cito, throu
 
 | Module | cito |
 |---|---|
+| v0.2.0 | v0.3.0 |
 | v0.1.0 | v0.2.0 |
 
 ## Contributing

@@ -42,7 +42,8 @@ CREATE TABLE IF NOT EXISTS `${ds}.jobs` (
   run_number INT64,
   event STRING,
   work_peak_mb INT64,
-  tmpfs BOOL
+  tmpfs BOOL,
+  cpu_busy_ms ARRAY<INT64>
 )
 PARTITION BY DATE(completed_at)
 CLUSTER BY repository, conclusion
@@ -64,7 +65,8 @@ ALTER TABLE `${ds}.jobs`
   ADD COLUMN IF NOT EXISTS run_number INT64,
   ADD COLUMN IF NOT EXISTS event STRING,
   ADD COLUMN IF NOT EXISTS work_peak_mb INT64,
-  ADD COLUMN IF NOT EXISTS tmpfs BOOL;
+  ADD COLUMN IF NOT EXISTS tmpfs BOOL,
+  ADD COLUMN IF NOT EXISTS cpu_busy_ms ARRAY<INT64>;
 
 CREATE TABLE IF NOT EXISTS `${ds}.job_events` (
   time TIMESTAMP NOT NULL,

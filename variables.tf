@@ -60,7 +60,7 @@ variable "registry" {
 variable "image_tag" {
   description = "One version for the three images."
   type        = string
-  default     = "v0.2.0"
+  default     = "v0.3.0"
   validation {
     condition     = var.image_tag != ""
     error_message = "Set image_tag: a release's module sets it, an apply from the repository passes IMAGE_TAG to install.sh."
